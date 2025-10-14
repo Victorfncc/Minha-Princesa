@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Yumi ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-gray-800 min-h-screen font-montserrat overflow-x-hidden overflow-y-auto">
+<div id="vanta-bg" class="fixed inset-0 z-0"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card max-w-6xl w-full p-4 md:p-8 lg:p-16 space-y-8 md:space-y-12 shadow-2xl mx-2">
+<!-- Header with animated elements -->
+            <div class="text-center space-y-4">
+                <div class="relative inline-block">
+                    <div class="absolute -inset-4 bg-pink-500 rounded-full blur-xl opacity-30"></div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-dancing text-white relative">
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-500">Para Yumi</span>
+                        <span class="text-pink-400 floating inline-block">✨</span>
+                    </h1>
+                </div>
+                <p class="text-purple-300 italic text-xl">Minha Estrela Brilhante...</p>
+<div class="flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-2 bg-pink-500 rounded-full blur-md opacity-50 pulse"></div>
+                    <div class="relative bg-white p-4 rounded-full shadow-lg">
+                        <i data-feather="heart" class="w-12 h-12 text-pink-500"></i>
+</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Video Section -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl" id="video-container">
+                <div class="aspect-w-16 aspect-h-9 w-full" style="padding-bottom: 56.25%;"> <!-- 16:9 aspect ratio -->
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+src="https://drive.google.com/file/d/1YcZNK7xNkj4yA7z5RJh27JnO4QQVE_5S/preview"
+                        allow="autoplay"
+                        id="video-player"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex justify-between items-center bg-gray-800/80 p-3">
+                    <button onclick="toggleMute()" class="text-white hover:text-pink-400 transition-colors">
+                        <i id="volume-icon" data-feather="volume-2" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleFullscreen()" class="text-white hover:text-pink-400 transition-colors">
+                        <i data-feather="maximize" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+<script>
+                // Google Drive video controls
+                function toggleMute() {
+                    const iframe = document.getElementById('video-player');
+                    const icon = document.getElementById('volume-icon');
+                    const player = iframe.contentWindow.document.querySelector('video');
+                    
+                    if(player.muted) {
+                        player.muted = false;
+                        icon.setAttribute('data-feather', player.volume > 0.5 ? 'volume-2' : 'volume-1');
+                    } else {
+                        player.muted = true;
+                        icon.setAttribute('data-feather', 'volume-x');
+                    }
+                    feather.replace();
+                }
+                function toggleFullscreen() {
+                    const container = document.getElementById('video-container');
+                    
+                    if (!document.fullscreenElement) {
+                        if (container.requestFullscreen) {
+                            container.requestFullscreen();
+                        } else if (container.webkitRequestFullscreen) { /* Safari */
+                            container.webkitRequestFullscreen();
+                        } else if (container.msRequestFullscreen) { /* IE11 */
+                            container.msRequestFullscreen();
+                        }
+                    } else {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) { /* Safari */
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) { /* IE11 */
+                            document.msExitFullscreen();
+                        }
+                    }
+                }
+</script>
+<!-- Message Section -->
+            <div class="glass-card p-6 md:p-8 space-y-6 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-pink-500/10 blur-3xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-purple-500/10 blur-3xl"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">
+Minha Mensagem Especial
+                </h2>
+                <div class="space-y-4 text-gray-200 text-lg md:text-xl leading-relaxed">
+<p class="font-light">
+                        Meu amor,
+                    </p>
+                    <p class="font-light">
+                        eu fiz esse site basicamente para te falar o quanto eu te amo.
+                    </p>
+                    <p class="font-light">
+                        Sei que já fiz vários sites, mas esse foi o que eu envolvi totalmente meus sentimentos com palavras.
+                    </p>
+                    <p class="font-light">
+                        Espero que você goste. Te amo, meu amor.
+                    </p>
+                    <p class="text-right text-pink-300 italic mt-6">
+                        Com todo meu amor,<br>
+                        <span class="font-bold">Do seu Principe</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                <button onclick="createLoveStorm()" class="group relative overflow-hidden bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 py-3 md:px-8 md:py-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-sm md:text-base">
+<div class="absolute inset-0 bg-white/10 group-hover:bg-white/20 transition-all duration-300"></div>
+                    <div class="relative z-10 flex items-center justify-center space-x-2">
+                        <i data-feather="heart" class="w-5 h-5"></i>
+                        <span class="font-semibold">Tempestade de Amor</span>
+                    </div>
+                </button>
+                <button onclick="revealSecret()" class="group relative overflow-hidden bg-gray-800 hover:bg-gray-700 text-white px-4 py-3 md:px-8 md:py-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-gray-700 text-sm md:text-base">
+<div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-all duration-300"></div>
+                    <div class="relative z-10 flex items-center justify-center space-x-2">
+                        <i data-feather="key" class="w-5 h-5"></i>
+                        <span class="font-semibold">Revelar Segredo</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating hearts container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+    <script>
+        // Adjust video container size on fullscreen
+        document.addEventListener('fullscreenchange', () => {
+            const container = document.getElementById('video-container');
+            if (document.fullscreenElement) {
+                container.classList.remove('rounded-2xl');
+                container.style.width = '100vw';
+                container.style.height = '100vh';
+            } else {
+                container.classList.add('rounded-2xl');
+                container.style.width = '';
+                container.style.height = '';
+            }
+        });
+
+        // Vanta.js background
+VANTA.DOTS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xec4899,
+            backgroundColor: 0x111827,
+            size: 3.00,
+            spacing: 30.00
+        });
+
+        // Initialize feather icons
+        feather.replace();
+
+        // Create floating hearts
+        function createLoveStorm() {
+            const container = document.getElementById('hearts-container');
+            const colors = ['#ec4899', '#a855f7', '#ef4444', '#f59e0b', '#10b981'];
+            const shapes = ['heart', 'star', 'circle'];
+            
+            for (let i = 0; i < 50; i++) {
+                const size = Math.random() * 30 + 15;
+                const heart = document.createElement('div');
+                heart.className = 'absolute text-red-500';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                heart.style.fontSize = size + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.transition = `all ${Math.random() * 3 + 2}s linear`;
+                heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                // Use different feather icons
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                heart.innerHTML = `<i data-feather="${shape}"></i>`;
+                
+                container.appendChild(heart);
+                
+                // Animate the heart
+                setTimeout(() => {
+                    heart.style.top = '-100px';
+                    heart.style.opacity = '0';
+                    heart.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 200 - 100}px)`;
+                }, 50);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+            
+            feather.replace();
+        }
+
+        // Show secret message
+        function revealSecret() {
+            Swal.fire({
+                title: 'Segredo Especial ✨',
+                html: '<div class="text-lg font-light leading-relaxed">Você é a pessoa mais incrível que já conheci, e cada momento ao seu lado é um presente que guardo no meu coração. Te amo mais do que todas as estrelas no céu, minha Princesa Linda! ❤️</div>',
+                background: 'rgba(17, 24, 39, 0.95)',
+                backdrop: 'rgba(0, 0, 0, 0.4)',
+                width: '80%',
+                padding: '2rem',
+                color: 'white',
+                confirmButtonColor: '#ec4899',
+                confirmButtonText: 'Fechar',
+                customClass: {
+                    container: 'glass-card',
+                    popup: 'border border-gray-700 rounded-2xl',
+                    title: 'text-3xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 mb-4'
+                }
+            });
+        }
+        // Add SweetAlert for beautiful dialogs
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+        script.onload = function() {
+            window.Swal = Swal;
+        };
+        document.head.appendChild(script);
+</script>
+</body>
+</html>
